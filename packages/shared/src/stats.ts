@@ -44,8 +44,15 @@ export function suggestPicks(
         const m = matchups.get(`${b.brawlerId}:${enemyId}`);
         return m ? smoothedWinRate(m) - 0.5 : 0; // sem dados = neutro
       });
-      const counterScore = deltas.length > 0 ? deltas.reduce((sum, d) => sum + d, 0) / deltas.length : 0;
-      return { brawlerId: b.brawlerId, games: b.games, mapScore, counterScore, score: mapScore + counterScore };
+      const counterScore =
+        deltas.length > 0 ? deltas.reduce((sum, d) => sum + d, 0) / deltas.length : 0;
+      return {
+        brawlerId: b.brawlerId,
+        games: b.games,
+        mapScore,
+        counterScore,
+        score: mapScore + counterScore,
+      };
     })
     .sort((a, b) => b.score - a.score)
     .slice(0, limit);
