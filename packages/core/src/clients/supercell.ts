@@ -1,4 +1,4 @@
-import { normalizeTag, playerSchema } from "@brawl/shared";
+import { HttpError, normalizeTag, playerSchema } from "@brawl/shared";
 import { z } from "zod";
 
 // ---------- Formato de uma partida no battlelog ----------
@@ -18,7 +18,8 @@ export const battleLogItemSchema = z.object({
   }),
   battle: z.object({
     mode: z.string().nullish(),
-    type: z.string().nullish(), // "soloRanked", "ranked"...
+    // "soloRanked" = ranqueada (sozinho, dupla ou trio); "ranked" = partida comum de troféus (não é ranqueada!)
+    type: z.string().nullish(),
     result: z.enum(["victory", "defeat", "draw"]).nullish(),
     duration: z.number().nullish(),
     teams: z.array(z.array(battlePlayerSchema)).nullish(),
@@ -29,21 +30,18 @@ export type BattleLogItem = z.infer<typeof battleLogItemSchema>;
 
 // ---------- Erro com o status HTTP ----------
 
-export class SupercellApiError extends Error {
-  readonly status: number;
-  constructor(status: number, message: string) {
-    super(message);
-    this.status = status;
-  }
-}
+export class SupercellApiError extends HttpError {}
 
 // ---------- Client ----------
 
-// baseUrl vem de quem chama (cron: process.env; API: c.env), porque o core não pode usar process
+const TIMEOUT_MS = 10_000;
+
 export function createSupercellClient(token: string, baseUrl = "https://bsproxy.royaleapi.dev/v1") {
   async function request(path: string): Promise<unknown> {
     const res = await fetch(`${baseUrl}${path}`, {
       headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+      // Sem timeout, uma Supercell lenta prende o Worker e o cron
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!res.ok) {
       throw new SupercellApiError(res.status, `Supercell API respondeu ${res.status} em ${path}`);
