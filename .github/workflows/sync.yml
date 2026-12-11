@@ -1,0 +1,30 @@
+name: Sync battlelogs
+
+on:
+  schedule:
+    - cron: "17 */2 * * *" # a cada 2 horas, no minuto 17 (horário UTC)
+  workflow_dispatch: # botão para rodar manualmente na aba Actions
+
+concurrency:
+  group: sync
+  cancel-in-progress: false # nunca duas execuções ao mesmo tempo
+
+permissions:
+  contents: read # o workflow só lê o código; o GITHUB_TOKEN não precisa de escrita
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4 # lê a versão do campo packageManager
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @brawl/sync start
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BRAWL_API_TOKEN: ${{ secrets.BRAWL_API_TOKEN }}
