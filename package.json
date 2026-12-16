@@ -4,6 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@12.14.0",
   "scripts": {
+    "dev": "pnpm --parallel --filter @brawl/api --filter @brawl/web dev",
     "dev:api": "pnpm --filter @brawl/api dev",
     "dev:web": "pnpm --filter @brawl/web dev",
     "sync": "pnpm --filter @brawl/sync dev",
