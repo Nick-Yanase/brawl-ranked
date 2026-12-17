@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from "react";
 import { Link, useNavigate } from "react-router";
+import { AuthShell } from "@/components/auth-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -44,8 +45,8 @@ export function SignupPage() {
   }
 
   return (
-    <main className="grid min-h-dvh place-items-center p-4">
-      <Card className="w-full max-w-sm">
+    <AuthShell>
+      <Card>
         <CardHeader>
           <CardTitle>Criar conta</CardTitle>
         </CardHeader>
@@ -82,6 +83,6 @@ export function SignupPage() {
           )}
         </CardContent>
       </Card>
-    </main>
+    </AuthShell>
   );
 }

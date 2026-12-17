@@ -2,6 +2,7 @@ import { profileInputSchema } from "@brawl/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { type FormEvent, useState } from "react";
 import { useNavigate } from "react-router";
+import { AuthShell } from "@/components/auth-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -47,8 +48,8 @@ export function OnboardingPage() {
   }
 
   return (
-    <main className="grid min-h-dvh place-items-center p-4">
-      <Card className="w-full max-w-sm">
+    <AuthShell>
+      <Card>
         <CardHeader>
           <CardTitle>Conecte sua conta do Brawl Stars</CardTitle>
           <CardDescription>
@@ -81,6 +82,6 @@ export function OnboardingPage() {
           </form>
         </CardContent>
       </Card>
-    </main>
+    </AuthShell>
   );
 }

@@ -1,14 +1,14 @@
 import { LogOut, RefreshCw } from "lucide-react";
 import { Link, Outlet } from "react-router";
 import { toast } from "sonner";
+import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/features/auth/sign-out";
-import { useProfile, useSync } from "@/features/data/queries";
+import { useSync } from "@/features/data/queries";
 import { ThemeToggle } from "@/features/theme/theme-toggle";
 import { cn } from "@/lib/utils";
 
 export function Layout() {
-  const { data: profile } = useProfile();
   const sync = useSync();
 
   function handleSync() {
@@ -21,25 +21,31 @@ export function Layout() {
 
   return (
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-3">
-          <Link to="/" className="font-semibold">
-            Brawl Ranked
+      <header className="sticky top-0 z-10 border-b-2 border-black bg-bar text-white shadow-[0_3px_0_rgb(0_0_0/0.35)]">
+        <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2.5">
+          <Link to="/" aria-label="Início" className="rounded-sm">
+            <Brand />
           </Link>
-          <span className="text-sm text-muted-foreground">{profile?.playerTag}</span>
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex items-center gap-2.5">
             <Button
-              variant="ghost"
-              size="icon"
+              variant="outline"
+              size="icon-sm"
               aria-label="Sincronizar"
+              title="Sincronizar partidas"
               onClick={handleSync}
               disabled={sync.isPending}
             >
-              <RefreshCw className={cn("size-5", sync.isPending && "animate-spin")} />
+              <RefreshCw className={cn(sync.isPending && "animate-spin")} />
             </Button>
             <ThemeToggle />
-            <Button variant="ghost" size="icon" aria-label="Sair" onClick={() => signOut()}>
-              <LogOut className="size-5" />
+            <Button
+              variant="outline"
+              size="icon-sm"
+              aria-label="Sair"
+              title="Sair"
+              onClick={() => signOut()}
+            >
+              <LogOut />
             </Button>
           </div>
         </div>

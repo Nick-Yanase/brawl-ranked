@@ -14,13 +14,13 @@ export function ThemeToggle() {
   const Icon = theme === "light" ? Sun : theme === "dark" ? Moon : Monitor;
   return (
     <Button
-      variant="ghost"
-      size="icon"
+      variant="outline"
+      size="icon-sm"
       aria-label={labels[theme]}
       title={labels[theme]}
       onClick={() => setTheme(next[theme])}
     >
-      <Icon className="size-5" />
+      <Icon />
     </Button>
   );
 }

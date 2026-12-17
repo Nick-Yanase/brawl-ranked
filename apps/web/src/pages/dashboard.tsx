@@ -1,4 +1,6 @@
 import { winRate } from "@brawl/shared";
+import { cn } from "cn";
+import { type LucideIcon, Map as MapIcon, Swords, Trophy } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useMyStats, useProfile } from "@/features/data/queries";
 
@@ -15,13 +17,15 @@ export function DashboardPage() {
   }
 
   return (
-    <div className="grid gap-4">
-      <div>
-        <h1 className="text-2xl font-semibold">{profile?.name}</h1>
+    <div className="grid gap-5">
+      <div className="grid gap-1">
+        <h1 className="game-text text-3xl break-words">{profile?.name}</h1>
         <p className="text-sm text-muted-foreground">
+          <span className="font-heading tracking-wide text-highlight">{profile?.playerTag}</span>
+          {" · "}
           {profile?.lastSyncedAt
-            ? `Última sincronização: ${dateTime.format(new Date(profile.lastSyncedAt))}`
-            : "Suas partidas ainda não foram sincronizadas"}
+            ? `Sincronizado em ${dateTime.format(new Date(profile.lastSyncedAt))}`
+            : "Partidas ainda não sincronizadas"}
         </p>
       </div>
 
@@ -36,10 +40,20 @@ export function DashboardPage() {
             <p>Nenhuma ranqueada encontrada. Jogue uma partida e sincronize.</p>
           )}
           {total.games > 0 && (
-            <dl className="grid grid-cols-3 gap-4">
-              <Stat label="Partidas" value={String(total.games)} />
-              <Stat label="Vitórias" value={`${Math.round(winRate(total) * 100)}%`} />
-              <Stat label="Mapas" value={String(stats?.maps.length ?? 0)} />
+            <dl className="grid gap-2 sm:grid-cols-3">
+              <Stat icon={Swords} tone="blue" label="Partidas" value={String(total.games)} />
+              <Stat
+                icon={Trophy}
+                tone="green"
+                label="Vitórias"
+                value={`${Math.round(winRate(total) * 100)}%`}
+              />
+              <Stat
+                icon={MapIcon}
+                tone="yellow"
+                label="Mapas"
+                value={String(stats?.maps.length ?? 0)}
+              />
             </dl>
           )}
         </CardContent>
@@ -48,11 +62,40 @@ export function DashboardPage() {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+const tones = {
+  blue: { tile: "bg-[#2574ff]", label: "text-[#9cc4ff]" },
+  green: { tile: "bg-[#02b307]", label: "text-[#98fe98]" },
+  yellow: { tile: "bg-[#efa709]", label: "text-[#ffc11e]" },
+} as const;
+
+/** Linha no estilo do painel de atributos do jogo: ícone colorido, rótulo e valor */
+function Stat({
+  icon: Icon,
+  tone,
+  label,
+  value,
+}: {
+  icon: LucideIcon;
+  tone: keyof typeof tones;
+  label: string;
+  value: string;
+}) {
   return (
-    <div>
-      <dt className="text-sm text-muted-foreground">{label}</dt>
-      <dd className="text-2xl font-semibold">{value}</dd>
+    <div className="flex items-center gap-3 rounded-sm bg-bar p-1.5 pr-4 text-white">
+      <div
+        className={cn(
+          "grid size-11 shrink-0 place-items-center rounded-sm border-2 border-black",
+          tones[tone].tile,
+        )}
+      >
+        <Icon className="size-6 drop-shadow-[0_2px_0_#000]" strokeWidth={2.5} />
+      </div>
+      <div className="grid">
+        <dt className={cn("font-heading text-sm tracking-wide uppercase", tones[tone].label)}>
+          {label}
+        </dt>
+        <dd className="game-text text-2xl leading-tight">{value}</dd>
+      </div>
     </div>
   );
 }
