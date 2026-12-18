@@ -23,7 +23,7 @@ async function currentUserId(): Promise<string | null> {
   return data.session?.user.id ?? null;
 }
 
-type CacheEntry = { owner: string | null; value: string };
+type CacheEntry = { owner: string; value: string };
 
 export const persistOptions = {
   persister: createAsyncStoragePersister({
@@ -32,10 +32,13 @@ export const persistOptions = {
       // O cache salvo leva o id do dono. Se outra conta entrar neste aparelho, ele é ignorado.
       getItem: async (key: string) => {
         const [entry, userId] = await Promise.all([get<CacheEntry>(key), currentUserId()]);
-        return entry && entry.owner === userId ? entry.value : null;
+        return entry && userId && entry.owner === userId ? entry.value : null;
       },
       setItem: async (key: string, value: string) => {
-        const entry: CacheEntry = { owner: await currentUserId(), value };
+        const owner = await currentUserId();
+        // Uma gravação pendente pode chegar logo depois do "Sair": sem dono, nada fica no aparelho
+        if (!owner) return del(key);
+        const entry: CacheEntry = { owner, value };
         await set(key, entry);
       },
       removeItem: (key: string) => del(key),
