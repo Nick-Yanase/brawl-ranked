@@ -1,9 +1,13 @@
+import { DAY } from "@brawl/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMemo } from "react";
 import { ApiError, api } from "@/lib/api";
 
 export const keys = {
   profile: ["profile"],
+  player: ["player"],
   myStats: ["my-stats"],
+  catalog: ["catalog"],
 } as const;
 
 export const useProfile = () =>
@@ -15,7 +19,25 @@ export const useProfile = () =>
       !(err instanceof ApiError && err.code === "PROFILE_NOT_FOUND") && count < 1,
   });
 
+export const usePlayer = () => useQuery({ queryKey: keys.player, queryFn: api.getPlayer });
+
 export const useMyStats = () => useQuery({ queryKey: keys.myStats, queryFn: api.getMyStats });
+
+export const useCatalog = () =>
+  useQuery({ queryKey: keys.catalog, queryFn: api.getCatalog, staleTime: DAY });
+
+/** Nome e imagem por id, ex.: lookup.brawlers.get(16000000) */
+export function useCatalogLookup() {
+  const { data, isPending } = useCatalog();
+  return useMemo(
+    () => ({
+      isPending,
+      brawlers: new Map(data?.brawlers.map((b) => [b.id, b])),
+      maps: new Map(data?.maps.map((m) => [m.id, m])),
+    }),
+    [data, isPending],
+  );
+}
 
 export function useSync() {
   const queryClient = useQueryClient();

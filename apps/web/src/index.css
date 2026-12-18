@@ -42,6 +42,8 @@
   --color-background: var(--background);
   --color-highlight: var(--highlight);
   --color-bar: var(--bar);
+  --color-win: var(--win);
+  --color-loss: var(--loss);
   --color-input-foreground: var(--input-foreground);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -88,6 +90,8 @@
   --sidebar-ring: oklch(0.708 0 0);
   --highlight: #ffc11e;
   --bar: #062259;
+  --win: #2574ff;
+  --loss: #e6311f;
   --card-muted: #dde6fb;
   --card-muted-foreground: #4a5680;
   --card-destructive: #c4161c;
@@ -128,6 +132,8 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
   --bar: #00112d;
+  --win: #2574ff;
+  --loss: #e6311f;
   --card-muted: #2f3270;
   --card-muted-foreground: #b4badf;
   --card-destructive: #ff8f86;
