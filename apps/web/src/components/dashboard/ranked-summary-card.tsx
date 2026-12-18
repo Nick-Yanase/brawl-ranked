@@ -1,9 +1,9 @@
 import type { MeStatsResponse } from "@brawl/shared";
 import { Map as MapIcon, Swords, Trophy } from "lucide-react";
+import { Stat } from "@/components/stat";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatNumber, formatWinRate } from "@/lib/format";
 import { sumStats } from "@/lib/performance";
-import { Stat } from "./stat";
 
 export function RankedSummaryCard({ stats }: { stats: MeStatsResponse }) {
   const total = sumStats(stats.maps);

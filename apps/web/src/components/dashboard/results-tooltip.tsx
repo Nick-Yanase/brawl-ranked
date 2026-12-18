@@ -1,6 +1,6 @@
 import type { TooltipContentProps } from "recharts";
+import type { PerformanceItem } from "@/components/performance-item";
 import { formatGames, formatWinRate } from "@/lib/format";
-import type { PerformanceItem } from "./performance-item";
 
 export function ResultsTooltip({ active, payload }: TooltipContentProps) {
   const item: PerformanceItem | undefined = payload[0]?.payload;

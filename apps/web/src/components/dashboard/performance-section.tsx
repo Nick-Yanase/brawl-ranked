@@ -1,5 +1,6 @@
 import type { UserMapStats } from "@brawl/shared";
 import { useState } from "react";
+import type { PerformanceItem } from "@/components/performance-item";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -12,7 +13,6 @@ import {
   type PerformanceSort,
   sortRows,
 } from "@/lib/performance";
-import type { PerformanceItem } from "./performance-item";
 import { PerformancePanel } from "./performance-panel";
 
 const sortOptions: { value: PerformanceSort; label: string; hint: string }[] = [
@@ -32,6 +32,7 @@ export function PerformanceSection({ maps }: { maps: UserMapStats[] }) {
       name: info?.name ?? `Mapa ${row.id}`,
       imageUrl: info?.imageUrl ?? null,
       mode: info ? gameMode(info.mode) : undefined,
+      to: `/maps/${row.id}`,
     };
   };
   const toBrawlerItem = (row: PerformanceRow): PerformanceItem => {

@@ -26,9 +26,8 @@ export function brawlerRows(maps: UserMapStats[]): PerformanceRow[] {
 }
 
 /** "best" usa o limite de Wilson: 1 vitória em 1 jogo não passa na frente de 8 em 10 */
-export function sortRows(rows: PerformanceRow[], sort: PerformanceSort): PerformanceRow[] {
-  const byGames = (a: PerformanceRow, b: PerformanceRow) => b.games - a.games || b.wins - a.wins;
-  const byBest = (a: PerformanceRow, b: PerformanceRow) =>
-    wilsonLowerBound(b) - wilsonLowerBound(a) || byGames(a, b);
+export function sortRows<T extends WinStat>(rows: T[], sort: PerformanceSort): T[] {
+  const byGames = (a: T, b: T) => b.games - a.games || b.wins - a.wins;
+  const byBest = (a: T, b: T) => wilsonLowerBound(b) - wilsonLowerBound(a) || byGames(a, b);
   return [...rows].sort(sort === "best" ? byBest : byGames);
 }

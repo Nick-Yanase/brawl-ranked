@@ -1,10 +1,10 @@
 import { Crown, Swords, Trophy, Users } from "lucide-react";
+import { Stat } from "@/components/stat";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/features/data/queries";
 import { formatNumber } from "@/lib/format";
-import { Stat } from "./stat";
 
 // A Supercell nem sempre envia todos os campos
 const numberOrDash = (value: number | undefined) =>

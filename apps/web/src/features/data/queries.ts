@@ -1,4 +1,4 @@
-import { DAY } from "@brawl/shared";
+import { DAY, MINUTE } from "@brawl/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { ApiError, api } from "@/lib/api";
@@ -8,6 +8,7 @@ export const keys = {
   player: ["player"],
   myStats: ["my-stats"],
   catalog: ["catalog"],
+  mapStats: (mapId: number) => ["map-stats", mapId],
 } as const;
 
 export const useProfile = () =>
@@ -22,6 +23,14 @@ export const useProfile = () =>
 export const usePlayer = () => useQuery({ queryKey: keys.player, queryFn: api.getPlayer });
 
 export const useMyStats = () => useQuery({ queryKey: keys.myStats, queryFn: api.getMyStats });
+
+/** Estatísticas de todos os jogadores num mapa. Só mudam quando o cron roda */
+export const useMapStats = (mapId: number) =>
+  useQuery({
+    queryKey: keys.mapStats(mapId),
+    queryFn: () => api.getMapStats(mapId),
+    staleTime: 30 * MINUTE,
+  });
 
 export const useCatalog = () =>
   useQuery({ queryKey: keys.catalog, queryFn: api.getCatalog, staleTime: DAY });

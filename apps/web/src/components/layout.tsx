@@ -1,5 +1,5 @@
 import { LogOut, RefreshCw } from "lucide-react";
-import { Link, Outlet } from "react-router";
+import { Link, Outlet, ScrollRestoration } from "react-router";
 import { toast } from "sonner";
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
@@ -53,6 +53,7 @@ export function Layout() {
       <main className="mx-auto max-w-5xl p-4">
         <Outlet />
       </main>
+      <ScrollRestoration />
     </div>
   );
 }

@@ -9,8 +9,8 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import type { PerformanceItem } from "@/components/performance-item";
 import { formatWinRate } from "@/lib/format";
-import type { PerformanceItem } from "./performance-item";
 import { ResultsTooltip } from "./results-tooltip";
 
 const ROW_HEIGHT = 36;
