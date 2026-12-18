@@ -1,5 +1,4 @@
 import { RefreshCw } from "lucide-react";
-import type { ReactNode } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +12,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Section } from "@/components/ui-preview/section";
 import { ThemeToggle } from "@/features/theme/theme-toggle";
 
 const buttons = [
@@ -113,14 +113,5 @@ export function UiPreviewPage() {
         </Tabs>
       </Section>
     </main>
-  );
-}
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="grid gap-4">
-      <h2 className="game-text text-xl uppercase">{title}</h2>
-      {children}
-    </section>
   );
 }
