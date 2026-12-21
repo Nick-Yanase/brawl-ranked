@@ -27,9 +27,7 @@ export function VerifyEmailPage() {
             ? "Abra o email e toque no link para ativar sua conta."
             : "Abra o link que enviamos ou peça outro."}
         </p>
-        <p className="text-sm text-muted-foreground">
-          Não chegou? Veja no spam ou na lixeira. Se você já tem conta com este email, é só entrar.
-        </p>
+        <p className="text-sm text-muted-foreground">Não chegou? Veja no spam ou na lixeira.</p>
         <ResendButton justSent={state.justSent} onResend={() => resendConfirmation(state.email)} />
         <p className="text-center text-sm text-muted-foreground">
           <Link to="/signup" className="underline">

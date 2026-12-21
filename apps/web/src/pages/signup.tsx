@@ -30,7 +30,11 @@ export function SignupPage() {
     });
 
     setLoading(false);
-    // Mensagem genérica: repassar o texto do Supabase revelaria quais emails já têm conta
+    // Com a confirmação de email ligada, uma conta que já existe não vem como erro: o Supabase devolve
+    // um usuário falso, sem identities, e não envia email
+    if (error?.code === "user_already_exists" || data.user?.identities?.length === 0) {
+      return setError("Já existe uma conta com este email. Toque em Entrar, logo abaixo.");
+    }
     if (error?.code === "over_email_send_rate_limit") return setError(EMAIL_LIMIT_MESSAGE);
     if (error) {
       return setError(
