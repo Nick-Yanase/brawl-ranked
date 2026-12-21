@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light only" />
+    <title>Confirme seu email</title>
+  </head>
+  <body style="margin: 0; padding: 0; background-color: #0f5be0;">
+    <div style="display: none; max-height: 0; overflow: hidden;">Falta só um toque para ativar sua conta.</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#0f5be0">
+      <tr>
+        <td align="center" style="padding: 32px 16px;">
+          <p style="margin: 0 0 20px; font-family: 'Arial Black', Arial, sans-serif; font-size: 28px; line-height: 34px; font-weight: 900; color: #ffffff; text-transform: uppercase;"><span style="color: #ffc11e;">&#9733;</span> Brawl Ranked</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 480px; border: 2px solid #000000; border-bottom-width: 6px; border-radius: 6px; border-collapse: separate; overflow: hidden;">
+            <tr>
+              <td bgcolor="#000000" style="padding: 14px 24px; font-family: 'Arial Black', Arial, sans-serif; font-size: 19px; line-height: 26px; font-weight: 900; color: #ffffff; text-transform: uppercase;">Confirme seu email</td>
+            </tr>
+            <tr>
+              <td bgcolor="#f1f5ff" style="padding: 24px; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 24px; color: #131a3d;">
+                <p style="margin: 0 0 20px;">Falta só um toque para ativar sua conta no Brawl Ranked com o email <strong>{{ .Email }}</strong>.</p>
+                <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin: 0 auto 24px;">
+                  <tr>
+                    <td align="center" bgcolor="#efc609" style="border: 2px solid #000000; border-bottom-width: 5px; border-radius: 6px;">
+                      <a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&amp;type=email" target="_blank" style="display: inline-block; padding: 14px 28px; font-family: 'Arial Black', Arial, sans-serif; font-size: 17px; font-weight: 900; color: #000000; text-decoration: none; text-transform: uppercase;">Confirmar email</a>
+                    </td>
+                  </tr>
+                </table>
+                <p style="margin: 0 0 6px; font-size: 13px; line-height: 20px; color: #4a5680;">Se o botão não funcionar, copie este endereço no navegador:</p>
+                <p style="margin: 0 0 20px; font-size: 13px; line-height: 20px; word-break: break-all;"><a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&amp;type=email" target="_blank" style="color: #0f5be0;">{{ .RedirectTo }}?token_hash={{ .TokenHash }}&amp;type=email</a></p>
+                <p style="margin: 0; font-size: 13px; line-height: 20px; color: #4a5680;">O link vale por tempo limitado e só funciona uma vez. Se não foi você que criou a conta, ignore este email.</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

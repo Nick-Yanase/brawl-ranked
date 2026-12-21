@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PasswordInput } from "@/components/ui/password-input";
 import { supabase } from "@/lib/supabase";
+import type { VerifyEmailState } from "@/pages/verify-email";
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -20,12 +21,18 @@ export function LoginPage() {
     setLoading(true);
     setError(null);
 
+    const email = String(form.get("email"));
     const { error } = await supabase.auth.signInWithPassword({
-      email: String(form.get("email")),
+      email,
       password: String(form.get("password")),
     });
 
     setLoading(false);
+    // Só vem com a senha certa, então não revela se o email tem conta
+    if (error?.code === "email_not_confirmed") {
+      const state: VerifyEmailState = { email, justSent: false };
+      return navigate("/verify-email", { state });
+    }
     if (error) return setError("Email ou senha incorretos");
     const from = (location.state as { from?: string } | null)?.from ?? "/";
     navigate(from, { replace: true });
@@ -56,6 +63,9 @@ export function LoginPage() {
             <Button type="submit" disabled={loading}>
               {loading ? "Entrando…" : "Entrar"}
             </Button>
+            <Link to="/forgot-password" className="text-center text-sm underline">
+              Esqueci minha senha
+            </Link>
             <p className="text-center text-sm text-muted-foreground">
               Não tem conta?{" "}
               <Link to="/signup" className="underline">
