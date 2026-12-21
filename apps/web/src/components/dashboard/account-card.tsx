@@ -12,7 +12,7 @@ const numberOrDash = (value: number | undefined) =>
 
 /** Dados da conta, ao vivo da Supercell */
 export function AccountCard() {
-  const { data: player, isPending, isFetching, refetch } = usePlayer();
+  const { data: player, isLoading, isFetching, refetch } = usePlayer();
 
   return (
     <Card>
@@ -20,8 +20,8 @@ export function AccountCard() {
         <CardTitle>Sua conta</CardTitle>
       </CardHeader>
       <CardContent>
-        {isPending && <Skeleton className="h-32 sm:h-14" />}
-        {!isPending && !player && (
+        {isLoading && <Skeleton className="h-32 sm:h-14" />}
+        {!isLoading && !player && (
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p>Não foi possível carregar os dados da sua conta.</p>
             <Button size="sm" onClick={() => refetch()} disabled={isFetching}>

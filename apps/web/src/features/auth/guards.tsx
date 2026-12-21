@@ -26,8 +26,9 @@ export function RequireAuth() {
 
 /** Porta 2: precisa ter perfil (tag cadastrada) */
 export function RequireProfile() {
-  const { data, error, isPending, isFetching, refetch } = useProfile();
-  if (isPending) return <Loading />;
+  const { data, error, isPending, fetchStatus, isFetching, refetch } = useProfile();
+  // Parado sem internet e sem nada salvo: segue para o aviso com "Tentar de novo"
+  if (isPending && fetchStatus !== "paused") return <Loading />;
   if (error instanceof ApiError && error.code === "PROFILE_NOT_FOUND")
     return <Navigate to="/onboarding" replace />;
   if (!data) {

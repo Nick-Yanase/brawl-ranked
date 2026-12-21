@@ -20,6 +20,8 @@ export class ApiError extends HttpError {
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  // O getSession insistiria por até 30 segundos em renovar um token vencido
+  if (!navigator.onLine) throw new Error("Você está sem internet");
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
 

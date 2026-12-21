@@ -48,14 +48,14 @@ export const useCatalog = () =>
 
 /** Nome e imagem por id, ex.: lookup.brawlers.get(16000000) */
 export function useCatalogLookup() {
-  const { data, isPending } = useCatalog();
+  const { data, isLoading } = useCatalog();
   return useMemo(
     () => ({
-      isPending,
+      isLoading,
       brawlers: new Map(data?.brawlers.map((b) => [b.id, b])),
       maps: new Map(data?.maps.map((m) => [m.id, m])),
     }),
-    [data, isPending],
+    [data, isLoading],
   );
 }
 

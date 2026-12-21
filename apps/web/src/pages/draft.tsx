@@ -15,7 +15,7 @@ export function DraftPage() {
 
   const info = catalog.maps.get(mapId);
   const found = info !== undefined || stats.data?.maps.some((m) => m.mapId === mapId);
-  const loading = !found && (catalog.isPending || stats.isPending);
+  const loading = !found && (catalog.isLoading || stats.isLoading);
 
   if (loading) return <Skeleton className="h-96" />;
   if (!found) return <p>Mapa não encontrado.</p>;

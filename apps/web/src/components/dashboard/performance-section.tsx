@@ -44,7 +44,7 @@ export function PerformanceSection({ maps }: { maps: UserMapStats[] }) {
     };
   };
 
-  if (catalog.isPending) return <Skeleton className="h-80" />;
+  if (catalog.isLoading) return <Skeleton className="h-80" />;
 
   return (
     <Tabs defaultValue="maps">

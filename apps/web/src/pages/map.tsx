@@ -16,7 +16,7 @@ export function MapPage() {
   const info = catalog.maps.get(mapId);
   const mine = stats.data?.maps.find((m) => m.mapId === mapId);
   const found = info !== undefined || mine !== undefined;
-  const loading = catalog.isPending || stats.isPending;
+  const loading = catalog.isLoading || stats.isLoading;
 
   return (
     <div className="grid gap-5">

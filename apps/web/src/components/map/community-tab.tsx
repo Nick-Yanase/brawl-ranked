@@ -5,9 +5,9 @@ import { MapRankings } from "./map-rankings";
 
 /** Resultados de todos os jogadores das partidas gravadas neste mapa */
 export function CommunityTab({ mapId }: { mapId: number }) {
-  const { data, isPending, isFetching, refetch } = useMapStats(mapId);
+  const { data, isLoading, isFetching, refetch } = useMapStats(mapId);
 
-  if (isPending) return <Skeleton className="h-64" />;
+  if (isLoading) return <Skeleton className="h-64" />;
   if (!data) {
     return (
       <div className="flex flex-wrap items-center gap-3">

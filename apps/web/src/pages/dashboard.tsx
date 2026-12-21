@@ -9,7 +9,7 @@ import { formatDateTime } from "@/lib/format";
 
 export function DashboardPage() {
   const { data: profile } = useProfile();
-  const { data: stats, isPending, isFetching, refetch } = useMyStats();
+  const { data: stats, isLoading, isFetching, refetch } = useMyStats();
 
   return (
     <div className="grid gap-5">
@@ -31,8 +31,8 @@ export function DashboardPage() {
 
       <AccountCard />
 
-      {isPending && <Skeleton className="h-40" />}
-      {!isPending && !stats && (
+      {isLoading && <Skeleton className="h-40" />}
+      {!isLoading && !stats && (
         <div className="flex flex-wrap items-center gap-3">
           <p>Não foi possível carregar suas estatísticas.</p>
           <Button size="sm" onClick={() => refetch()} disabled={isFetching}>

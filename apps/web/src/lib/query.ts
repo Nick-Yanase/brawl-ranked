@@ -2,7 +2,7 @@ import { DAY, MINUTE } from "@brawl/shared";
 import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
 import { QueryClient } from "@tanstack/react-query";
 import { del, get, set } from "idb-keyval";
-import { supabase } from "./supabase";
+import { currentSession, supabase } from "./supabase";
 
 export const CACHE_KEY = "brawl-ranked-cache";
 
@@ -19,8 +19,8 @@ export const queryClient = new QueryClient({
 
 /** Id do usuário logado neste aparelho. Lê a sessão salva, sem rede na maioria das vezes. */
 async function currentUserId(): Promise<string | null> {
-  const { data } = await supabase.auth.getSession();
-  return data.session?.user.id ?? null;
+  const session = await currentSession();
+  return session?.user.id ?? null;
 }
 
 type CacheEntry = { owner: string; value: string };
