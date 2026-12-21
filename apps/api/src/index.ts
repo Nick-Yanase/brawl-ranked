@@ -15,7 +15,7 @@ app.use("*", secureHeaders());
 app.use(
   "*",
   cors({
-    // CORS_ORIGIN pode ter várias origens: "https://brawl-ranked.pages.dev,https://dev.brawl-ranked.pages.dev"
+    // CORS_ORIGIN pode ter várias origens: "https://brawl-ranked.exemplo.workers.dev,http://localhost:5173"
     origin: (origin, c: Context<AppEnv>) => {
       const allowed = c.env.CORS_ORIGIN.split(",").map((o) => o.trim());
       return allowed.includes(origin) ? origin : null;

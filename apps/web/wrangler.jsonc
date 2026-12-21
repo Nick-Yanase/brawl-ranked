@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "brawl-ranked",
+  "compatibility_date": "2026-10-01",
+  // Só arquivos prontos, sem código no servidor. O build gera a pasta dist, já com o _headers
+  "assets": {
+    "directory": "./dist",
+    // Rotas como /draft/123 não são arquivos: devolve o index.html e o React Router resolve
+    "not_found_handling": "single-page-application"
+  }
+}

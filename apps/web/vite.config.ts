@@ -7,7 +7,7 @@ import { VitePWA } from "vite-plugin-pwa";
 const IMAGES_ORIGIN = "https://cdn.brawlify.com";
 const DAY_IN_SECONDS = 60 * 60 * 24;
 
-/** Gera o _headers que o Cloudflare Pages lê, com os mesmos endereços que o app usa */
+/** Gera o _headers que a Cloudflare lê, com os mesmos endereços que o app usa */
 function securityHeaders(env: Record<string, string>): Plugin {
   const origin = (name: string) => {
     const value = env[name];
