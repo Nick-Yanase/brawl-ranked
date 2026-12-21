@@ -9,8 +9,18 @@ const modes: Record<string, GameMode> = {
   knockout: { label: "Nocaute", color: "#ef7a1a" },
 };
 
+/** Modos da ranqueada, para filtros */
+export const rankedModes = Object.entries(modes).map(([key, { label }]) => ({ key, label }));
+
 /** A BrawlAPI manda "Gem Grab" e a Supercell, "gemGrab": os dois viram "gemgrab" */
+const modeKey = (mode: string) => mode.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/** Chave do modo, ou null se ele não existe na ranqueada */
+export function rankedModeKey(mode: string): string | null {
+  const key = modeKey(mode);
+  return key in modes ? key : null;
+}
+
 export function gameMode(mode: string): GameMode {
-  const key = mode.toLowerCase().replace(/[^a-z0-9]/g, "");
-  return modes[key] ?? { label: mode, color: "#5e5576" };
+  return modes[modeKey(mode)] ?? { label: mode, color: "#5e5576" };
 }

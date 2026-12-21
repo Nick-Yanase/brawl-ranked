@@ -19,9 +19,11 @@ export function smoothedWinRate({ wins, games }: WinStat, weight = 10): number {
   return (wins + weight * 0.5) / (games + weight);
 }
 
-export type DraftSuggestion = {
+/** Com menos partidas que isso no mapa, o brawler não entra nas sugestões. */
+export const MIN_SUGGESTION_GAMES = 5;
+
+export type DraftSuggestion = WinStat & {
   brawlerId: number;
-  games: number;
   mapScore: number; // força no mapa (Wilson)
   counterScore: number; // vantagem média contra os inimigos já escolhidos
   score: number;
@@ -29,11 +31,11 @@ export type DraftSuggestion = {
 
 export function suggestPicks(
   stats: CommunityMapStats,
-  picked: { allies: number[]; enemies: number[] },
+  picked: { allies: number[]; enemies: number[]; bans?: number[] },
   options: { minGames?: number; limit?: number } = {},
 ): DraftSuggestion[] {
-  const { minGames = 5, limit = 10 } = options;
-  const unavailable = new Set([...picked.allies, ...picked.enemies]);
+  const { minGames = MIN_SUGGESTION_GAMES, limit = 10 } = options;
+  const unavailable = new Set([...picked.allies, ...picked.enemies, ...(picked.bans ?? [])]);
   const matchups = new Map(stats.matchups.map((m) => [`${m.brawlerId}:${m.enemyId}`, m]));
 
   return stats.brawlers
@@ -49,6 +51,7 @@ export function suggestPicks(
       return {
         brawlerId: b.brawlerId,
         games: b.games,
+        wins: b.wins,
         mapScore,
         counterScore,
         score: mapScore + counterScore,

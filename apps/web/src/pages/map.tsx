@@ -15,15 +15,23 @@ export function MapPage() {
 
   const info = catalog.maps.get(mapId);
   const mine = stats.data?.maps.find((m) => m.mapId === mapId);
+  const found = info !== undefined || mine !== undefined;
   const loading = catalog.isPending || stats.isPending;
 
   return (
     <div className="grid gap-5">
-      <Button asChild variant="outline" size="sm" className="justify-self-start">
-        <Link to="/">
-          <ChevronLeft /> Voltar
-        </Link>
-      </Button>
+      <div className="flex items-center justify-between gap-3">
+        <Button asChild variant="outline" size="sm">
+          <Link to="/">
+            <ChevronLeft /> Voltar
+          </Link>
+        </Button>
+        {found && (
+          <Button asChild size="sm">
+            <Link to={`/draft/${mapId}`}>Abrir draft</Link>
+          </Button>
+        )}
+      </div>
 
       {loading && <Skeleton className="h-64" />}
       {!loading && !stats.data && (
@@ -34,8 +42,8 @@ export function MapPage() {
           </Button>
         </div>
       )}
-      {!loading && stats.data && !info && !mine && <p>Mapa não encontrado.</p>}
-      {!loading && stats.data && (info || mine) && (
+      {!loading && stats.data && !found && <p>Mapa não encontrado.</p>}
+      {!loading && stats.data && found && (
         <>
           <MapHeaderCard
             map={{

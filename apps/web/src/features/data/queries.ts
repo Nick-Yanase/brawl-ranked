@@ -1,6 +1,6 @@
 import { DAY, MINUTE } from "@brawl/shared";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useMemo } from "react";
+import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useMemo } from "react";
 import { ApiError, api } from "@/lib/api";
 
 export const keys = {
@@ -24,13 +24,24 @@ export const usePlayer = () => useQuery({ queryKey: keys.player, queryFn: api.ge
 
 export const useMyStats = () => useQuery({ queryKey: keys.myStats, queryFn: api.getMyStats });
 
-/** Estatísticas de todos os jogadores num mapa. Só mudam quando o cron roda */
-export const useMapStats = (mapId: number) =>
-  useQuery({
+const mapStatsOptions = (mapId: number) =>
+  queryOptions({
     queryKey: keys.mapStats(mapId),
     queryFn: () => api.getMapStats(mapId),
     staleTime: 30 * MINUTE,
   });
+
+/** Estatísticas de todos os jogadores num mapa. Só mudam quando o cron roda */
+export const useMapStats = (mapId: number) => useQuery(mapStatsOptions(mapId));
+
+/** Baixa as estatísticas dos mapas que o usuário joga, para o draft abrir na hora e sem internet */
+export function usePrefetchMapStats() {
+  const queryClient = useQueryClient();
+  const { data } = useMyStats();
+  useEffect(() => {
+    for (const { mapId } of data?.maps ?? []) queryClient.prefetchQuery(mapStatsOptions(mapId));
+  }, [data, queryClient]);
+}
 
 export const useCatalog = () =>
   useQuery({ queryKey: keys.catalog, queryFn: api.getCatalog, staleTime: DAY });

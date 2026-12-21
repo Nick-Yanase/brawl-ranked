@@ -4,12 +4,13 @@ import { toast } from "sonner";
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/features/auth/sign-out";
-import { useSync } from "@/features/data/queries";
+import { usePrefetchMapStats, useSync } from "@/features/data/queries";
 import { ThemeToggle } from "@/features/theme/theme-toggle";
 import { cn } from "@/lib/utils";
 
 export function Layout() {
   const sync = useSync();
+  usePrefetchMapStats();
 
   function handleSync() {
     sync.mutate(undefined, {

@@ -34,6 +34,11 @@ describe("suggestPicks", () => {
     expect(ids).not.toContain(3);
   });
 
+  it("não sugere brawler banido", () => {
+    const ids = suggestPicks(stats, { allies: [], enemies: [], bans: [3] }).map((s) => s.brawlerId);
+    expect(ids).toEqual([1, 2]);
+  });
+
   it("prioriza quem vence o inimigo escolhido", () => {
     const [first] = suggestPicks(stats, { allies: [], enemies: [3] });
     expect(first?.brawlerId).toBe(2);
