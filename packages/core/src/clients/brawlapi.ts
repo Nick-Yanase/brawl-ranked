@@ -8,6 +8,8 @@ const brawlerSchema = z.object({
   name: z.string(),
   imageUrl,
   imageUrl2: imageUrl,
+  // Se a classe faltar ou mudar de formato, o brawler continua no catálogo, só que sem ela
+  class: z.object({ name: z.string() }).nullish().catch(null),
 });
 
 const mapSchema = z.object({

@@ -38,6 +38,7 @@ export const brawlers = pgTable("brawlers", {
   id: integer("id").primaryKey(), // ex.: 16000000
   name: text("name").notNull(),
   imageUrl: text("image_url"),
+  class: text("class"), // em inglês, como vem da BrawlAPI, ex.: "Marksman"
 });
 
 export const maps = pgTable("maps", {

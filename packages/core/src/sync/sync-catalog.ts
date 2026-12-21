@@ -9,6 +9,7 @@ export async function syncCatalog(db: Db, brawlapi: BrawlApiClient) {
       id: b.id,
       name: b.name,
       imageUrl: b.imageUrl2 ?? b.imageUrl ?? null,
+      class: b.class?.name ?? null,
     })),
     maps: maps.map((m) => ({
       id: m.id,

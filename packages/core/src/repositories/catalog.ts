@@ -1,7 +1,7 @@
 import { brawlers, type Db, maps } from "@brawl/db";
 import { sql } from "drizzle-orm";
 
-type CatalogBrawler = { id: number; name: string; imageUrl: string | null };
+type CatalogBrawler = { id: number; name: string; imageUrl: string | null; class: string | null };
 type CatalogMap = { id: number; name: string; mode: string; imageUrl: string | null };
 
 export async function upsertCatalog(
@@ -14,7 +14,11 @@ export async function upsertCatalog(
       .values(items.brawlers)
       .onConflictDoUpdate({
         target: brawlers.id,
-        set: { name: sql`excluded.name`, imageUrl: sql`excluded.image_url` },
+        set: {
+          name: sql`excluded.name`,
+          imageUrl: sql`excluded.image_url`,
+          class: sql`excluded.class`,
+        },
       });
   }
   if (items.maps.length > 0) {

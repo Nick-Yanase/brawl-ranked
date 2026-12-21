@@ -38,6 +38,7 @@ export type CommunityMapStats = {
 
 /** Resposta de GET /catalog: nomes e imagens de brawlers e mapas, vindos da BrawlAPI. */
 export type CatalogResponse = {
-  brawlers: { id: number; name: string; imageUrl: string | null }[];
+  /** class vem em inglês, ex.: "Marksman" */
+  brawlers: { id: number; name: string; imageUrl: string | null; class: string | null }[];
   maps: { id: number; name: string; mode: string; imageUrl: string | null }[];
 };

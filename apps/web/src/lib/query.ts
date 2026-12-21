@@ -45,7 +45,7 @@ export const persistOptions = {
     },
   }),
   maxAge: 7 * DAY,
-  buster: "v2", // v2: o cache passou a guardar o dono. Mudem de novo se o formato dos dados mudar.
+  buster: "v3", // v3: os brawlers do catálogo passaram a ter classe. Mudem de novo se o formato dos dados mudar.
 };
 
 // Troca de conta sem "Sair" (a sessão expirou e outra pessoa entrou): descarta o cache em memória
