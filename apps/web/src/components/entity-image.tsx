@@ -27,6 +27,8 @@ export function EntityImage({
       width={48}
       height={48}
       loading="lazy"
+      // Com CORS o service worker guarda o tamanho real da imagem; sem, o navegador reserva vários MB para cada
+      crossOrigin="anonymous"
       className={cn(frame, "object-cover", className)}
     />
   );

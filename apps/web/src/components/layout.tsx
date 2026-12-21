@@ -2,6 +2,7 @@ import { LogOut, RefreshCw } from "lucide-react";
 import { Link, Outlet, ScrollRestoration } from "react-router";
 import { toast } from "sonner";
 import { Brand } from "@/components/brand";
+import { FanNotice } from "@/components/fan-notice";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/features/auth/sign-out";
 import { usePrefetchMapStats, useSync } from "@/features/data/queries";
@@ -54,6 +55,9 @@ export function Layout() {
       <main className="mx-auto max-w-5xl p-4">
         <Outlet />
       </main>
+      <footer className="mx-auto max-w-5xl px-4 pt-2 pb-6">
+        <FanNotice />
+      </footer>
       <ScrollRestoration />
     </div>
   );
